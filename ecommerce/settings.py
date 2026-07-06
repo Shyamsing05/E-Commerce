@@ -39,6 +39,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
      'rest_framework',
       'store',
+      'django_filters',
 ]
 
 MIDDLEWARE = [
@@ -119,8 +120,14 @@ USE_TZ = True
 STATIC_URL = 'static/'
 
 REST_FRAMEWORK = {
+
     'DEFAULT_AUTHENTICATION_CLASSES': (
-        'rest_framework.authentication.SessionAuthentication',   # ✅ add this
+        'rest_framework.authentication.SessionAuthentication',
         'rest_framework_simplejwt.authentication.JWTAuthentication',
+
     ),
+
+
+    'DEFAULT_PAGINATION_CLASS': 'store.pagination.CustomPagination',
+          'PAGE_SIZE': 5,
 }
