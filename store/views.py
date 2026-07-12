@@ -1,13 +1,9 @@
 from rest_framework.exceptions import ValidationError
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
-from rest_framework.decorators import APIView
 from rest_framework.views import APIView
-from selenium.webdriver.chrome.service import Service
-
 from .serializers import *
-from rest_framework.generics import GenericAPIView
-from .models import Products,CustomerManagement, Services ,ServiceActivation
+from .models import *
 from rest_framework import viewsets
 from rest_framework.decorators import action
 import uuid
@@ -16,6 +12,17 @@ import uuid
 
 
 """
+class ProductApiView(APIView):
+       def get(self,request):
+       Product=Products.objects.all()
+       serializer=ProductSerializer(Product)
+       return Response(serializer.data)
+       
+
+class ProductViewset(viewsets.ModelViewSet):       
+      queryset=Product.objects.all()
+      serializer_class=productSerializer
+           
 #api view
 class productApiView(APIView):
 
